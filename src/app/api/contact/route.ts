@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { firestore } from "@/lib/firebase-admin";
 // import { resend } from "@/lib/resend";
-import { site } from "@/lib/site";
+// import { site } from "@/lib/site";
 // import { twilioClient } from "@/lib/twilio";
 import type { ContactFormData } from "@/types/contact";
 
