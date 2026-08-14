@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ================================
+   Root Variables
+================================ */
+
+:root {
+  --background: #F8F5F0;
+  --surface: #FFFFFF;
+  --surface-secondary: #FCFAF7;
+
+  --text-primary: #1B1B1B;
+  --text-secondary: #6F6A64;
+  --text-muted: #9C958E;
+
+  --border: #E8E2DA;
+
+  --accent: #B88A44;
+  --accent-hover: #9E7438;
+
+  --success: #3E6F52;
+  --danger: #C65D57;
+}
+
+/* ================================
+   Base Styles
+================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+
+  font-family: var(--font-inter);
+
+  overflow-x: hidden;
+
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================
+   Typography
+================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-cormorant);
+  font-weight: 300;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* ================================
+   Links
+================================ */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================================
+   Images
+================================ */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ================================
+   Selection
+================================ */
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* ================================
+   Scrollbar
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7b08a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
