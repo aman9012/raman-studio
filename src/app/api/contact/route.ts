@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
 import { firestore } from "@/lib/firebase-admin";
-import { resend } from "@/lib/resend";
+// import { resend } from "@/lib/resend";
 import { site } from "@/lib/site";
-import { twilioClient } from "@/lib/twilio";
+// import { twilioClient } from "@/lib/twilio";
 import type { ContactFormData } from "@/types/contact";
 
 interface ContactRequestBody extends ContactFormData {
@@ -39,59 +39,76 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    // Save the lead first. This must succeed regardless of whether the
-    // email or WhatsApp notification below fails for any reason.
-    const docRef = await firestore.collection("contactSubmissions").add(submission);
+    // Save the contact submission to Firebase.
+    const docRef = await firestore
+      .collection("contactSubmissions")
+      .add(submission);
+
+    /*
+    // ============================================================
+    // RESEND EMAIL NOTIFICATION — TEMPORARILY DISABLED
+    // Uncomment this section later when Resend is configured.
+    // ============================================================
 
     const notifyEmail = process.env.CONTACT_EMAIL_TO;
+
+    const emailResult = notifyEmail
+      ? await resend.emails.send({
+          from:
+            process.env.CONTACT_EMAIL_FROM ??
+            "onboarding@resend.dev",
+          to: notifyEmail,
+          subject: `New enquiry from ${name} — ${site.name}`,
+          html: `
+            <h2>New enquiry from the ${site.name} website</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Service:</strong> ${submission.service}</p>
+            <p><strong>Event date:</strong> ${
+              submission.eventDate ?? "Not specified"
+            }</p>
+            <p><strong>Message:</strong><br/>${message.replace(
+              /\n/g,
+              "<br/>"
+            )}</p>
+          `,
+        })
+      : null;
+
+
+    // ============================================================
+    // TWILIO WHATSAPP NOTIFICATION — TEMPORARILY DISABLED
+    // Uncomment this section later when Twilio is configured.
+    // ============================================================
+
     const notifyWhatsApp = process.env.OWNER_WHATSAPP_TO;
 
-    const [emailResult, whatsappResult] = await Promise.allSettled([
-      notifyEmail
-        ? resend.emails.send({
-            from: process.env.CONTACT_EMAIL_FROM ?? "onboarding@resend.dev",
-            to: notifyEmail,
-            subject: `New enquiry from ${name} — ${site.name}`,
-            html: `
-              <h2>New enquiry from the ${site.name} website</h2>
-              <p><strong>Name:</strong> ${name}</p>
-              <p><strong>Email:</strong> ${email}</p>
-              <p><strong>Phone:</strong> ${phone}</p>
-              <p><strong>Service:</strong> ${submission.service}</p>
-              <p><strong>Event date:</strong> ${submission.eventDate ?? "Not specified"}</p>
-              <p><strong>Message:</strong><br/>${message.replace(/\n/g, "<br/>")}</p>
-            `,
-          })
-        : Promise.resolve(null),
-      notifyWhatsApp
-        ? twilioClient.messages.create({
-            from: process.env.TWILIO_WHATSAPP_FROM,
-            to: notifyWhatsApp,
-            body:
-              `New enquiry — ${name} (${phone})\n` +
-              `Service: ${submission.service}\n` +
-              `${message.slice(0, 200)}`,
-          })
-        : Promise.resolve(null),
-    ]);
+    const whatsappResult = notifyWhatsApp
+      ? await twilioClient.messages.create({
+          from: process.env.TWILIO_WHATSAPP_FROM,
+          to: notifyWhatsApp,
+          body:
+            `New enquiry — ${name} (${phone})\n` +
+            `Service: ${submission.service}\n` +
+            `${message.slice(0, 200)}`,
+        })
+      : null;
+    */
 
-    if (emailResult.status === "rejected") {
-      console.error("Contact email failed:", emailResult.reason);
-    }
-    if (whatsappResult.status === "rejected") {
-      console.error("Contact WhatsApp failed:", whatsappResult.reason);
-    }
-
+    // Firebase is currently the only active contact-system service.
     return NextResponse.json({
       success: true,
       id: docRef.id,
-      emailSent: emailResult.status === "fulfilled",
-      whatsappSent: whatsappResult.status === "fulfilled",
     });
   } catch (error) {
     console.error("Contact form error:", error);
+
     return NextResponse.json(
-      { success: false, error: "Something went wrong. Please try again." },
+      {
+        success: false,
+        error: "Something went wrong. Please try again.",
+      },
       { status: 500 }
     );
   }
