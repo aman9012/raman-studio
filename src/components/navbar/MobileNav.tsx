@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { navigation } from "@/lib/navigation";
+import { site } from "@/lib/site";
 import useScrollSpy from "@/hooks/useScrollSpy";
 
 interface MobileNavProps {
@@ -321,92 +322,50 @@ export default function MobileNav({
 
   <div className="flex items-center justify-center gap-8">
 
-    <a
-      href="#"
-      className="
-        flex
-        h-12
-        w-12
-        items-center
-        justify-center
+    {[
+      { href: site.instagram, label: "Instagram", Icon: Camera },
+      { href: site.whatsapp, label: "WhatsApp", Icon: MessageCircle },
+      {
+        href: site.email ? `mailto:${site.email}` : "",
+        label: "Email",
+        Icon: Mail,
+      },
+    ]
+      .filter((link) => link.href)
+      .map(({ href, label, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          aria-label={label}
+          target={href.startsWith("mailto:") ? undefined : "_blank"}
+          rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+          className="
+            flex
+            h-12
+            w-12
+            items-center
+            justify-center
 
-        rounded-full
+            rounded-full
 
-        bg-white
+            bg-white
 
-        text-[#2D2926]
+            text-[#2D2926]
 
-        shadow-sm
+            shadow-sm
 
-        transition-all
+            transition-all
 
-        duration-300
+            duration-300
 
-        hover:bg-[#D4A74B]
-        hover:text-white
-        hover:-translate-y-1
-      "
-    >
-      <Camera size={20} />
-    </a>
-
-    <a
-      href="#"
-      className="
-        flex
-        h-12
-        w-12
-        items-center
-        justify-center
-
-        rounded-full
-
-        bg-white
-
-        text-[#2D2926]
-
-        shadow-sm
-
-        transition-all
-
-        duration-300
-
-        hover:bg-[#D4A74B]
-        hover:text-white
-        hover:-translate-y-1
-      "
-    >
-      <MessageCircle size={20} />
-    </a>
-
-    <a
-      href="#"
-      className="
-        flex
-        h-12
-        w-12
-        items-center
-        justify-center
-
-        rounded-full
-
-        bg-white
-
-        text-[#2D2926]
-
-        shadow-sm
-
-        transition-all
-
-        duration-300
-
-        hover:bg-[#D4A74B]
-        hover:text-white
-        hover:-translate-y-1
-      "
-    >
-      <Mail size={20} />
-    </a>
+            hover:bg-[#D4A74B]
+            hover:text-white
+            hover:-translate-y-1
+          "
+        >
+          <Icon size={20} />
+        </a>
+      ))}
 
   </div>
 

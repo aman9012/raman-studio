@@ -9,7 +9,12 @@ export default function HeroVideo() {
       muted
       loop
       playsInline
-      preload="auto"
+      aria-hidden="true"
+      // TODO: add /public/images/hero-poster.jpg (a still frame from the
+      // video, ~1920px wide, compressed). This shows instantly while the
+      // video buffers, instead of a blank/black hero on slow connections.
+      poster="/images/hero-poster.jpg"
+      preload="metadata"
       initial={{
         scale: 1.08,
         opacity: 0,

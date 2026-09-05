@@ -61,7 +61,7 @@ export default function AboutImage() {
       >
         <Image
           src="/images/about/About.png"
-          alt="Raman Studio"
+          alt="Raman, founder of Raman Studio, portrait"
           width={700}
           height={980}
           priority

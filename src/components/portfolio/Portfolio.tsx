@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Section from "@/components/ui/layout/Section";
 
 import PortfolioMagazine from "./PortfolioMagazine";
@@ -24,12 +26,13 @@ export default function Portfolio() {
       -z-10
     "
   >
-    <img
+    <Image
       src="/images/portfolio/background.jpg"
       alt=""
+      fill
+      sizes="100vw"
+      quality={60}
       className="
-        h-full
-        w-full
         object-cover
         object-center
       "

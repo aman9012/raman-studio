@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   VIEWPORT,
@@ -23,26 +24,31 @@ export default function PortfolioMagazine() {
 >
 
       {/* Background */}
+      {/*
+        This used to be a Tailwind arbitrary-value background-image
+        utility class pointing at background.png, which loads the raw
+        PNG at full resolution with no lazy-loading, no responsive sizing,
+        and no modern-format (WebP/AVIF) conversion — next/image handles
+        all three automatically.
 
-      <div
-        className="
-          absolute
+        NOTE: this section (PortfolioMagazine) and the parent Portfolio
+        section both render a full-bleed background image on top of each
+        other (background.png here, background.jpg in Portfolio.tsx).
+        That's very likely an unintentional double image load — worth
+        checking in the browser whether you actually need both, since
+        each one adds real bytes.
+      */}
 
-top-0
-left-0
-
-h-full
-w-full
-
-bg-cover
-
-bg-center
-
-bg-no-repeat
-          bg-[url('/images/portfolio/background.png')]
-          
-        "
-      />
+      <div className="absolute inset-0">
+        <Image
+          src="/images/portfolio/background.png"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={60}
+          className="object-cover object-center"
+        />
+      </div>
 
       {/* White Overlay */}
 
